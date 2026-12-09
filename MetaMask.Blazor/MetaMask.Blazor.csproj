@@ -1,16 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+	  <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <WarningsAsErrors>nullable</WarningsAsErrors>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <IncludeSymbols>True</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <EnablePackageValidation>true</EnablePackageValidation>
-    <PackageValidationBaselineVersion>1.11.0</PackageValidationBaselineVersion>
     <Authors>Michiel Post</Authors>
-    <Version>1.12.0</Version>
+    <Version>1.13.0</Version>
     <Product>MetaMask.Blazor</Product>
     <PackageProjectUrl>https://github.com/michielpost/MetaMask.Blazor</PackageProjectUrl>
     <RepositoryUrl>https://github.com/michielpost/MetaMask.Blazor</RepositoryUrl>
@@ -19,7 +18,6 @@
     <Description>MetaMask Blazor Extension</Description>
   </PropertyGroup>
 
-  
   <ItemGroup>
     <SupportedPlatform Include="browser" />
   </ItemGroup>
@@ -29,10 +27,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="9.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.0" />
-    <PackageReference Include="Nethereum.ABI" Version="4.26.0" />
-    <PackageReference Include="Nethereum.RPC" Version="4.26.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.1" />
+    <PackageReference Include="Nethereum.ABI" Version="7.1.0" />
+    <PackageReference Include="Nethereum.RPC" Version="7.1.0" />
   </ItemGroup>
 
 </Project>

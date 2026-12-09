@@ -13,19 +13,13 @@ jobs:
       - name: Setup dotnet
         uses: actions/setup-dotnet@v3
         with:
-          dotnet-version: 9.0.x
-
-      - name: Setup MSBuild Path
-        uses: microsoft/setup-msbuild@v1.1
-
-      - name: Setup NuGet
-        uses: NuGet/setup-nuget@v1
-
-      - name: Restore NuGet Packages
-        run: nuget restore MetaMask.Blazor.sln
+          dotnet-version: 11.0.x
 
       - name: Build
-        run: msbuild MetaMask.Blazor.sln /p:Configuration=Release /p:DeployOnBuild=true /p:PublishProfile=FolderProfile
+        run: dotnet build MetaMask.Blazor.sln --configuration Release
+
+      - name: Publish MetaMask.Blazor.Core
+        run: dotnet nuget push MetaMask.Blazor.Core\bin\Release\*.nupkg -k ${{ secrets.NUGET_API_KEY }} -s https://api.nuget.org/v3/index.json --skip-duplicate
 
       - name: Publish MetaMask.Blazor
         run: dotnet nuget push MetaMask.Blazor\bin\Release\*.nupkg -k ${{ secrets.NUGET_API_KEY }} -s https://api.nuget.org/v3/index.json --skip-duplicate
