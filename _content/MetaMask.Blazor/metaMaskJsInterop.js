@@ -50,19 +50,19 @@ export async function getSelectedAddress() {
 export async function listenToChangeEvents() {
     if (hasMetaMask()) {
         ethereum.on("connect", function (connectInfo) {
-            DotNet.invokeMethodAsync('MetaMask.Blazor', 'OnConnect');
+            DotNet.invokeMethodAsync('MetaMask.Blazor.Core', 'OnConnect');
         });
 
         ethereum.on("disconnect", function (error) {
-            DotNet.invokeMethodAsync('MetaMask.Blazor', 'OnDisconnect');
+            DotNet.invokeMethodAsync('MetaMask.Blazor.Core', 'OnDisconnect');
         });
 
         ethereum.on("accountsChanged", function (accounts) {
-            DotNet.invokeMethodAsync('MetaMask.Blazor', 'OnAccountsChanged', accounts[0]);
+            DotNet.invokeMethodAsync('MetaMask.Blazor.Core', 'OnAccountsChanged', accounts[0]);
         });
 
         ethereum.on("chainChanged", function (chainId) {
-            DotNet.invokeMethodAsync('MetaMask.Blazor', 'OnChainChanged', chainId);
+            DotNet.invokeMethodAsync('MetaMask.Blazor.Core', 'OnChainChanged', chainId);
         });
     }
 }
