@@ -213,16 +213,21 @@ namespace MetaMask.Blazor
 
         public async Task<string> RequestAccounts()
         {
-            var result = await GenericRpc("eth_requestAccounts");
+            object? result = await GenericRpc("eth_requestAccounts");
 
-            return result.ToString();
+            if (result is JsonElement je)
+                return je.ValueKind == JsonValueKind.String ? je.GetString() ?? string.Empty : je.GetRawText();
+
+            return result?.ToString() ?? string.Empty;
         }
 
         public async Task<BigInteger> GetBalance(string address, string block = "latest")
         {
-            var result = await GenericRpc("eth_getBalance", address, block);
+            object? result = await GenericRpc("eth_getBalance", address, block);
 
-            string hex = result.ToString();
+            string hex = result is JsonElement je
+                ? (je.ValueKind == JsonValueKind.String ? je.GetString() ?? "0x0" : je.GetRawText())
+                : result?.ToString() ?? "0x0";
 
             return hex.HexToBigInteger();
         }

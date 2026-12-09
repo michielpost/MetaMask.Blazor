@@ -18,10 +18,13 @@ namespace MetaMask.Blazor.Extensions
         }
         public static BigInteger HexToBigInteger(this string hexString)
         {
-            if (hexString.StartsWith("0x"))
+            if (hexString.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
                 hexString = hexString[2..];
 
-            return BigInteger.Parse(hexString, System.Globalization.NumberStyles.HexNumber);
+            if (hexString.Length == 0)
+                return BigInteger.Zero;
+
+            return BigInteger.Parse("0" + hexString, System.Globalization.NumberStyles.HexNumber);
         }
     }
 }

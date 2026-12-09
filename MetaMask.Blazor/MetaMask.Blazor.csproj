@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
@@ -7,8 +7,10 @@
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <IncludeSymbols>True</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <PackageValidationBaselineVersion>1.11.0</PackageValidationBaselineVersion>
     <Authors>Michiel Post</Authors>
-    <Version>1.11.0</Version>
+    <Version>1.12.0</Version>
     <Product>MetaMask.Blazor</Product>
     <PackageProjectUrl>https://github.com/michielpost/MetaMask.Blazor</PackageProjectUrl>
     <RepositoryUrl>https://github.com/michielpost/MetaMask.Blazor</RepositoryUrl>
@@ -20,6 +22,10 @@
   
   <ItemGroup>
     <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MetaMask.Blazor.Core\MetaMask.Blazor.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>
