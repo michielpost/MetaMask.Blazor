@@ -6,20 +6,32 @@ on:
 jobs:
   publish:
     name: build, pack & publish
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - name: Setup dotnet
-        uses: actions/setup-dotnet@v3
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 11.0.x
 
+      - name: Restore NuGet Packages
+        run: dotnet restore MetaMask.Blazor.sln
+
       - name: Build
-        run: dotnet build MetaMask.Blazor.sln --configuration Release
+        run: dotnet build MetaMask.Blazor.sln --configuration Release --no-restore
+
+      - name: NuGet login (trusted publishing)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: mailpost
 
       - name: Publish MetaMask.Blazor.Core
-        run: dotnet nuget push MetaMask.Blazor.Core\bin\Release\*.nupkg -k ${{ secrets.NUGET_API_KEY }} -s https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push MetaMask.Blazor.Core/bin/Release/*.nupkg -k ${{ steps.login.outputs.NUGET_API_KEY }} -s https://api.nuget.org/v3/index.json --skip-duplicate
 
       - name: Publish MetaMask.Blazor
-        run: dotnet nuget push MetaMask.Blazor\bin\Release\*.nupkg -k ${{ secrets.NUGET_API_KEY }} -s https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push MetaMask.Blazor/bin/Release/*.nupkg -k ${{ steps.login.outputs.NUGET_API_KEY }} -s https://api.nuget.org/v3/index.json --skip-duplicate
